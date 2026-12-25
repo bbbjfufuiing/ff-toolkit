@@ -1,0 +1,863 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FF Lag Fix & Pro Toolkit</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Rajdhani -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            gaming: ['Rajdhani', 'sans-serif'],
+          },
+          colors: {
+            neonCyan: '#06b6d4',
+            neonEmerald: '#10b981',
+            darkBg: '#020617',
+            cardBg: '#0f172a',
+            cardBorder: '#1e293b',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #020617;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(6, 182, 212, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 88%, rgba(16, 185, 129, 0.12), transparent 36%);
+      color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    .glow-cyan { box-shadow: 0 0 18px rgba(6, 182, 212, 0.28); }
+    .glow-emerald { box-shadow: 0 0 18px rgba(16, 185, 129, 0.28); }
+
+    .tab-pane {
+      display: none;
+      animation: fadeUp 0.22s ease-out;
+    }
+    .tab-pane.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom Checkbox */
+    .custom-check input:checked + div {
+      background: linear-gradient(135deg, #06b6d4, #10b981);
+      border-color: transparent;
+      color: #020617;
+    }
+    .custom-check input:checked ~ .check-label h4 {
+      color: #64748b;
+      text-decoration: line-through;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans pb-24 sm:pb-10">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 backdrop-blur-lg bg-slate-950/88 border-b border-cardBorder">
+    <div class="max-w-3xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-emerald-400 flex items-center justify-center text-slate-950 shadow-lg glow-cyan shrink-0">
+          <i class="fa-solid fa-gauge-high text-lg"></i>
+        </div>
+        <div>
+          <h1 class="font-gaming text-xl sm:text-2xl font-bold tracking-wide leading-tight text-white">
+            FF Lag Fix <span class="text-cyan-400">&amp; Pro Toolkit</span>
+          </h1>
+          <p class="text-[11px] text-slate-400 font-medium">100% Safe In-Game Optimization Suite</p>
+        </div>
+      </div>
+
+      <!-- Desktop Top Navigation -->
+      <nav class="hidden sm:flex items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-cardBorder">
+        <button onclick="switchTab('sensi')" data-tab="sensi" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+          Sensitivity
+        </button>
+        <button onclick="switchTab('hud')" data-tab="hud" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+          HUD &amp; Lag Fix
+        </button>
+        <button onclick="switchTab('ping')" data-tab="ping" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+          Ping &amp; Timer
+        </button>
+        <button onclick="switchTab('names')" data-tab="names" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+          Name Gen &amp; Tips
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-3xl mx-auto px-4 pt-5 space-y-5">
+
+    <!-- ==================== TAB 1: SENSITIVITY & GRAPHICS ==================== -->
+    <section id="tab-sensi" class="tab-pane active space-y-5">
+      <!-- Selectors Card -->
+      <div class="rounded-2xl bg-cardBg border border-cardBorder p-4 sm:p-5 space-y-4 shadow-xl">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-gaming text-xl font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-microchip text-cyan-400"></i> Device RAM &amp; Playstyle
+            </h2>
+            <p class="text-xs text-slate-400">Select your specs to compute safe optimal settings</p>
+          </div>
+          <span id="profile-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
+            4GB · Balanced
+          </span>
+        </div>
+
+        <!-- RAM Selector -->
+        <div class="space-y-1.5">
+          <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">1. Device RAM</p>
+          <div class="grid grid-cols-5 gap-2">
+            <button onclick="selectRam('2GB')" data-ram="2GB" class="ram-btn py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-cardBorder bg-slate-950 text-slate-300 transition active:scale-95">2GB</button>
+            <button onclick="selectRam('3GB')" data-ram="3GB" class="ram-btn py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-cardBorder bg-slate-950 text-slate-300 transition active:scale-95">3GB</button>
+            <button onclick="selectRam('4GB')" data-ram="4GB" class="ram-btn py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-cardBorder bg-slate-950 text-slate-300 transition active:scale-95">4GB</button>
+            <button onclick="selectRam('6GB')" data-ram="6GB" class="ram-btn py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-cardBorder bg-slate-950 text-slate-300 transition active:scale-95">6GB</button>
+            <button onclick="selectRam('8GB+')" data-ram="8GB+" class="ram-btn py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-cardBorder bg-slate-950 text-slate-300 transition active:scale-95">8GB+</button>
+          </div>
+        </div>
+
+        <!-- Playstyle Selector -->
+        <div class="space-y-1.5">
+          <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">2. Playstyle</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <button onclick="selectStyle('onetap')" data-style="onetap" class="style-btn py-2 px-2 rounded-xl text-xs font-bold border border-cardBorder bg-slate-950 text-slate-300 transition active:scale-95">One-Tap Headshot</button>
+            <button onclick="selectStyle('rush')" data-style="rush" class="style-btn py-2 px-2 rounded-xl text-xs font-bold border border-cardBorder bg-slate-950 text-slate-300 transition active:scale-95">Rush / Close-Range</button>
+            <button onclick="selectStyle('balanced')" data-style="balanced" class="style-btn py-2 px-2 rounded-xl text-xs font-bold border border-cardBorder bg-slate-950 text-slate-300 transition active:scale-95">Balanced</button>
+            <button onclick="selectStyle('sniper')" data-style="sniper" class="style-btn py-2 px-2 rounded-xl text-xs font-bold border border-cardBorder bg-slate-950 text-slate-300 transition active:scale-95">Sniper / Support</button>
+          </div>
+        </div>
+
+        <!-- Graphics & FPS Summary -->
+        <div class="grid grid-cols-3 gap-2.5 pt-1 text-center">
+          <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800">
+            <p class="text-[10px] text-slate-400 uppercase tracking-wider">Graphics</p>
+            <p id="gfx-val" class="font-gaming text-lg sm:text-xl font-bold text-cyan-400 mt-0.5">Standard</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800">
+            <p class="text-[10px] text-slate-400 uppercase tracking-wider">High FPS</p>
+            <p id="fps-val" class="font-gaming text-lg sm:text-xl font-bold text-emerald-400 mt-0.5">High</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800">
+            <p class="text-[10px] text-slate-400 uppercase tracking-wider">Shadow</p>
+            <p id="shadow-val" class="font-gaming text-lg sm:text-xl font-bold text-slate-200 mt-0.5">Off</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sensitivity Sliders Card -->
+      <div class="rounded-2xl bg-cardBg border border-cardBorder p-4 sm:p-5 space-y-4 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <h3 class="font-gaming text-lg font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-crosshairs text-emerald-400"></i> Sensitivity Values
+            </h3>
+            <p class="text-[11px] text-slate-400">Safe 0–200 in-game scale values</p>
+          </div>
+          <button onclick="copySettings()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-lg hover:opacity-95 active:scale-95 transition">
+            <i class="fa-regular fa-copy"></i> Copy All Settings
+          </button>
+        </div>
+
+        <div id="sensi-container" class="space-y-3.5"></div>
+      </div>
+
+      <!-- Safety Note -->
+      <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/25 p-3.5 flex items-start gap-3">
+        <i class="fa-solid fa-shield-halved text-emerald-400 mt-0.5"></i>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          <strong class="text-emerald-400">100% Safe &amp; Policy-Compliant:</strong> Uses only official in-game Free Fire options. Zero config files, zero hacks, and zero risk to your account.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: HUD & LAG FIX ==================== -->
+    <section id="tab-hud" class="tab-pane space-y-5">
+      <!-- Sub-section A: Lag Fix Checklist -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-gaming text-2xl font-bold text-white">Pre-Match Lag Fix Checklist</h2>
+            <p class="text-xs text-slate-400">10 safe steps to reduce lag before pushing rank</p>
+          </div>
+          <button onclick="resetChecklist()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition active:scale-95">
+            Reset All
+          </button>
+        </div>
+
+        <!-- Live Readiness Progress Bar -->
+        <div class="rounded-2xl bg-cardBg border border-cardBorder p-4 sm:p-5 shadow-xl space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-bold text-white">Device Readiness</span>
+            <span id="ready-pct" class="font-gaming text-2xl font-bold text-emerald-400">0%</span>
+          </div>
+          <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+            <div id="ready-bar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+          <p id="ready-status" class="text-xs text-slate-400">0 of 10 checks completed</p>
+        </div>
+
+        <!-- Checklist Items -->
+        <div id="checklist-items" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <!-- Sub-section B: Custom HUD Guide -->
+      <div class="rounded-2xl bg-cardBg border border-cardBorder p-4 sm:p-5 space-y-4 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-gaming text-xl font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-hand-pointer text-cyan-400"></i> Custom HUD Layout Guide
+            </h3>
+            <p class="text-xs text-slate-400">Recommended Fire Button size, opacity &amp; finger setup</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="selectHud('2f')" data-hud="2f" class="hud-btn py-2.5 rounded-xl text-xs font-bold border border-cardBorder bg-slate-950 text-slate-300 transition active:scale-95">2-Finger</button>
+          <button onclick="selectHud('3f')" data-hud="3f" class="hud-btn py-2.5 rounded-xl text-xs font-bold border border-cardBorder bg-slate-950 text-slate-300 transition active:scale-95">3-Finger Claw</button>
+          <button onclick="selectHud('4f')" data-hud="4f" class="hud-btn py-2.5 rounded-xl text-xs font-bold border border-cardBorder bg-slate-950 text-slate-300 transition active:scale-95">4-Finger Claw</button>
+        </div>
+
+        <div id="hud-details" class="rounded-xl bg-slate-950 border border-slate-800 p-4 space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: PING & TIMER ==================== -->
+    <section id="tab-ping" class="tab-pane space-y-5">
+      <!-- Live Connection Ping Tester -->
+      <div class="rounded-2xl bg-cardBg border border-cardBorder p-5 space-y-4 shadow-xl">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-gaming text-2xl font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-wifi text-cyan-400"></i> Live Connection Ping Tester
+            </h2>
+            <p class="text-xs text-slate-400">Measures round-trip fetch timing for network stability</p>
+          </div>
+        </div>
+
+        <div class="py-5 px-4 rounded-xl bg-slate-950 border border-slate-800 text-center space-y-1.5">
+          <p id="ping-ms" class="font-gaming text-5xl font-bold text-emerald-400">-- ms</p>
+          <span id="ping-badge" class="inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-slate-800 text-slate-300">Idle</span>
+          <p id="ping-label" class="text-xs text-slate-400 pt-1">Tap the button below to test your latency.</p>
+          <p id="ping-fallback-note" class="text-[11px] text-amber-400/90 hidden"></p>
+        </div>
+
+        <button id="ping-btn" onclick="runPingCheck()" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 font-bold text-sm hover:opacity-95 active:scale-95 transition">
+          Run Ping Test
+        </button>
+
+        <!-- Network Tips -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-xs">
+          <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+            <h4 class="font-bold text-cyan-400 mb-1"><i class="fa-solid fa-signal mr-1"></i>4G / LTE</h4>
+            <p class="text-slate-400 leading-relaxed">Toggle Airplane Mode for 5s before matches to grab a cleaner tower signal.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+            <h4 class="font-bold text-emerald-400 mb-1"><i class="fa-solid fa-bolt mr-1"></i>5G</h4>
+            <p class="text-slate-400 leading-relaxed">Lock to steady 5G or switch to 4G if your signal keeps hopping between bands.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+            <h4 class="font-bold text-slate-200 mb-1"><i class="fa-solid fa-house-signal mr-1"></i>Wi-Fi</h4>
+            <p class="text-slate-400 leading-relaxed">Use 5GHz Wi-Fi within clear sight of the router and pause background updates.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pre-Match Warm-Up & Break Timer -->
+      <div class="rounded-2xl bg-cardBg border border-cardBorder p-5 space-y-4 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-gaming text-2xl font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-stopwatch text-emerald-400"></i> Warm-Up &amp; Break Timer
+            </h2>
+            <p class="text-xs text-slate-400">Time your Training Ground warm-up or device cooldown</p>
+          </div>
+          <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none bg-slate-950 px-3 py-1.5 rounded-lg border border-slate-800">
+            <input type="checkbox" id="timer-beep" checked class="accent-cyan-400" />
+            <span>Audio Beep</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2">
+          <button onclick="setTimer(30)" class="preset-btn py-2 rounded-xl text-xs font-bold bg-slate-950 border border-cardBorder text-slate-300 hover:border-cyan-400 transition">30s</button>
+          <button onclick="setTimer(60)" class="preset-btn py-2 rounded-xl text-xs font-bold bg-slate-950 border border-cardBorder text-slate-300 hover:border-cyan-400 transition">60s</button>
+          <button onclick="setTimer(180)" class="preset-btn py-2 rounded-xl text-xs font-bold bg-slate-950 border border-cardBorder text-slate-300 hover:border-cyan-400 transition">3 min</button>
+          <button onclick="setTimer(300)" class="preset-btn py-2 rounded-xl text-xs font-bold bg-slate-950 border border-cardBorder text-slate-300 hover:border-cyan-400 transition">5 min</button>
+        </div>
+
+        <div class="py-6 rounded-xl bg-slate-950 border border-slate-800 text-center">
+          <p id="timer-display" class="font-gaming text-6xl font-bold text-white tracking-widest">03:00</p>
+          <p id="timer-status" class="text-xs text-slate-400 mt-1">Ready to start</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <button id="timer-start-btn" onclick="startTimer()" class="py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm hover:opacity-95 active:scale-95 transition">Start</button>
+          <button onclick="pauseTimer()" class="py-2.5 rounded-xl bg-slate-800 text-white font-bold text-sm hover:bg-slate-700 active:scale-95 transition">Pause</button>
+          <button onclick="resetTimer()" class="py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 font-bold text-sm hover:bg-slate-800 active:scale-95 transition">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: NAME GEN & TIPS ==================== -->
+    <section id="tab-names" class="tab-pane space-y-5">
+      <!-- Stylish Name & Guild Bio Generator -->
+      <div class="rounded-2xl bg-cardBg border border-cardBorder p-4 sm:p-5 space-y-4 shadow-xl">
+        <div>
+          <h2 class="font-gaming text-2xl font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-wand-magic-sparkles text-cyan-400"></i> Stylish Name &amp; Guild Bio Generator
+          </h2>
+          <p class="text-xs text-slate-400">Type any base name to generate 10 copyable Unicode styles</p>
+        </div>
+
+        <div class="flex gap-2">
+          <input
+            type="text"
+            id="name-input"
+            value="SHADOW"
+            maxlength="20"
+            oninput="generateNames()"
+            placeholder="Enter your gaming name..."
+            class="flex-1 px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm font-medium focus:outline-none focus:border-cyan-400"
+          />
+          <button onclick="generateNames()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 font-bold text-xs shrink-0 active:scale-95 transition">
+            Generate
+          </button>
+        </div>
+
+        <div id="names-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <!-- Pro Tips Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div class="rounded-2xl bg-cardBg border border-cardBorder p-4 space-y-2">
+          <h3 class="text-sm font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-trophy text-emerald-400"></i> Safe Rank Push
+          </h3>
+          <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4 leading-relaxed">
+            <li>Drop in mid-loot zones with solid cover instead of chaotic hotspots.</li>
+            <li>Carry gloo walls and repair kits for every late-zone rotation.</li>
+            <li>Play with a coordinated duo/squad using clear callouts.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl bg-cardBg border border-cardBorder p-4 space-y-2">
+          <h3 class="text-sm font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-temperature-half text-cyan-400"></i> Heating Control
+          </h3>
+          <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4 leading-relaxed">
+            <li>Remove thick phone covers while gaming to release heat faster.</li>
+            <li>Take a 3-minute cooldown break after every 2–3 intense matches.</li>
+            <li>Never play while plugged into a fast charger.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl bg-cardBg border border-cardBorder p-4 space-y-2">
+          <h3 class="text-sm font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-crosshairs text-emerald-400"></i> 1v1 Craftland Tips
+          </h3>
+          <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4 leading-relaxed">
+            <li>Master quick weapon-switch rhythm after every headshot attempt.</li>
+            <li>Keep crosshair at chest-to-head level before peeking corners.</li>
+            <li>Practice gloo-wall placement speed in custom rooms daily.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-emerald-400 text-slate-950 font-bold text-xs shadow-2xl flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toast-msg">Copied!</span>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-950/95 backdrop-blur-lg border-t border-cardBorder">
+    <div class="grid grid-cols-4 px-1 py-2">
+      <button onclick="switchTab('sensi')" data-tab="sensi" class="nav-btn flex flex-col items-center py-1 rounded-xl text-cyan-400 transition">
+        <i class="fa-solid fa-crosshairs text-base"></i>
+        <span class="text-[10px] font-semibold mt-0.5">Sensitivity</span>
+      </button>
+      <button onclick="switchTab('hud')" data-tab="hud" class="nav-btn flex flex-col items-center py-1 rounded-xl text-slate-400 transition">
+        <i class="fa-solid fa-list-check text-base"></i>
+        <span class="text-[10px] font-semibold mt-0.5">HUD &amp; Fix</span>
+      </button>
+      <button onclick="switchTab('ping')" data-tab="ping" class="nav-btn flex flex-col items-center py-1 rounded-xl text-slate-400 transition">
+        <i class="fa-solid fa-stopwatch text-base"></i>
+        <span class="text-[10px] font-semibold mt-0.5">Ping/Timer</span>
+      </button>
+      <button onclick="switchTab('names')" data-tab="names" class="nav-btn flex flex-col items-center py-1 rounded-xl text-slate-400 transition">
+        <i class="fa-solid fa-wand-magic-sparkles text-base"></i>
+        <span class="text-[10px] font-semibold mt-0.5">Names/Tips</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- App Logic -->
+  <script>
+    // ==================== STATE & DATA ====================
+    const ramBase = {
+      '2GB':  { gfx: 'Smooth',   fps: 'Normal', shadow: 'Off',    sensi: { 'General': 196, 'Red Dot': 184, '2x Scope': 170, '4x Scope': 156, 'Sniper Scope': 92, 'Free Look': 132 } },
+      '3GB':  { gfx: 'Smooth',   fps: 'High',   shadow: 'Off',    sensi: { 'General': 192, 'Red Dot': 178, '2x Scope': 166, '4x Scope': 152, 'Sniper Scope': 90, 'Free Look': 128 } },
+      '4GB':  { gfx: 'Standard', fps: 'High',   shadow: 'Off',    sensi: { 'General': 188, 'Red Dot': 172, '2x Scope': 160, '4x Scope': 146, 'Sniper Scope': 86, 'Free Look': 124 } },
+      '6GB':  { gfx: 'Standard', fps: 'High',   shadow: 'Off',    sensi: { 'General': 182, 'Red Dot': 166, '2x Scope': 152, '4x Scope': 138, 'Sniper Scope': 82, 'Free Look': 118 } },
+      '8GB+': { gfx: 'Ultra',    fps: 'High',   shadow: 'On/Off', sensi: { 'General': 176, 'Red Dot': 158, '2x Scope': 144, '4x Scope': 130, 'Sniper Scope': 78, 'Free Look': 112 } }
+    };
+
+    const styleOffsets = {
+      onetap:   { label: 'One-Tap Headshot', 'General': +4, 'Red Dot': +6, '2x Scope': +2, '4x Scope': 0,  'Sniper Scope': -6, 'Free Look': +4 },
+      rush:     { label: 'Rush / Close-Range', 'General': +6, 'Red Dot': +4, '2x Scope': +6, '4x Scope': +2, 'Sniper Scope': -4, 'Free Look': +8 },
+      balanced: { label: 'Balanced', 'General': 0,  'Red Dot': 0,  '2x Scope': 0,  '4x Scope': 0,  'Sniper Scope': 0,  'Free Look': 0  },
+      sniper:   { label: 'Sniper / Support', 'General': -6, 'Red Dot': -8, '2x Scope': -4, '4x Scope': -6, 'Sniper Scope': +18, 'Free Look': -4 }
+    };
+
+    const checklistItems = [
+      { id: 'bg',      title: 'Clear background apps',        desc: 'Close all recent heavy apps to free up RAM.' },
+      { id: 'storage', title: 'Free up >4GB storage',         desc: 'Keep enough free space so system cache stays fast.' },
+      { id: 'battery', title: 'Disable battery saver',        desc: 'Prevents CPU throttling and sudden FPS drops.' },
+      { id: 'dnd',     title: 'Enable Do Not Disturb',        desc: 'Stops incoming calls and notification pop-ups.' },
+      { id: 'refresh', title: 'Set optimal refresh rate',     desc: 'Use 60Hz for battery or 90Hz/120Hz if supported & cool.' },
+      { id: 'charge',  title: 'Avoid playing while charging', desc: 'Charging heat causes instant lag and frame skips.' },
+      { id: 'bright',  title: 'Lower brightness slightly',    desc: 'Fix at 70–80% and disable auto-brightness.' },
+      { id: 'updates', title: 'Pause auto-updates',           desc: 'Stop Play Store or cloud backups before launching.' },
+      { id: 'cache',   title: 'Clear unnecessary cache',      desc: 'Remove unused media and extra costume packs.' },
+      { id: 'reboot',  title: 'Quick reboot before rank push',desc: 'Refreshes memory and clears stuck background tasks.' }
+    ];
+
+    const hudLayouts = {
+      '2f': {
+        title: '2-Finger Classic Layout',
+        fireSize: '52% – 58%',
+        opacity: '45% – 60%',
+        bestFor: 'Beginners & comfortable thumb play',
+        tips: [
+          'Place the Fire Button slightly lower-right so your thumb has room to drag upward.',
+          'Keep the Gloo Wall button near the left thumb for quick defensive reaction.',
+          'Enable Quick Weapon Switch only if you feel comfortable tapping fast with your right thumb.'
+        ]
+      },
+      '3f': {
+        title: '3-Finger Claw Layout',
+        fireSize: '46% – 52%',
+        opacity: '35% – 50%',
+        bestFor: 'Fast Gloo Walls, crouch-shots & rushing',
+        tips: [
+          'Move Crouch or Gloo Wall to the top-left corner for your left index finger.',
+          'Keep your right thumb purely focused on dragging aim and firing.',
+          'Slightly lower button opacity so your enemy visibility stays crystal clear.'
+        ]
+      },
+      '4f': {
+        title: '4-Finger Claw Layout',
+        fireSize: '42% – 48%',
+        opacity: '30% – 45%',
+        bestFor: 'Competitive 1v1 Craftland & fast movement',
+        tips: [
+          'Top-left index: Fire button or Gloo Wall. Top-right index: Scope / Jump / Quick Switch.',
+          'Thumbs handle smooth joystick movement and accurate camera drag.',
+          'Spend 10 minutes in Training Ground daily until muscle memory feels natural.'
+        ]
+      }
+    };
+
+    let selectedRam = localStorage.getItem('ff_toolkit_ram') || '4GB';
+    let selectedStyle = localStorage.getItem('ff_toolkit_style') || 'balanced';
+    let selectedHud = '3f';
+
+    // ==================== TAB NAVIGATION ====================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.getElementById(`tab-${tabId}`)?.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        if (btn.closest('header')) {
+          btn.className = active
+            ? 'nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/20 text-cyan-400 transition'
+            : 'nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition';
+        } else {
+          btn.className = active
+            ? 'nav-btn flex flex-col items-center py-1 rounded-xl text-cyan-400 transition'
+            : 'nav-btn flex flex-col items-center py-1 rounded-xl text-slate-400 transition';
+        }
+      });
+    }
+
+    // ==================== SENSITIVITY & GRAPHICS ====================
+    function clampSensi(val) {
+      return Math.max(0, Math.min(200, val));
+    }
+
+    function selectRam(ram) {
+      selectedRam = ram;
+      localStorage.setItem('ff_toolkit_ram', ram);
+      renderSensi();
+    }
+
+    function selectStyle(style) {
+      selectedStyle = style;
+      localStorage.setItem('ff_toolkit_style', style);
+      renderSensi();
+    }
+
+    function renderSensi() {
+      const base = ramBase[selectedRam];
+      const offset = styleOffsets[selectedStyle];
+
+      document.querySelectorAll('.ram-btn').forEach(btn => {
+        btn.className = btn.dataset.ram === selectedRam
+          ? 'ram-btn py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-cyan-400 bg-cyan-500/20 text-cyan-300 glow-cyan transition active:scale-95'
+          : 'ram-btn py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-cardBorder bg-slate-950 text-slate-300 hover:border-slate-600 transition active:scale-95';
+      });
+
+      document.querySelectorAll('.style-btn').forEach(btn => {
+        btn.className = btn.dataset.style === selectedStyle
+          ? 'style-btn py-2 px-2 rounded-xl text-xs font-bold border border-emerald-400 bg-emerald-500/20 text-emerald-300 glow-emerald transition active:scale-95'
+          : 'style-btn py-2 px-2 rounded-xl text-xs font-bold border border-cardBorder bg-slate-950 text-slate-300 hover:border-slate-600 transition active:scale-95';
+      });
+
+      document.getElementById('profile-badge').textContent = `${selectedRam} · ${offset.label}`;
+      document.getElementById('gfx-val').textContent = base.gfx;
+      document.getElementById('fps-val').textContent = base.fps;
+      document.getElementById('shadow-val').textContent = base.shadow;
+
+      const container = document.getElementById('sensi-container');
+      container.innerHTML = '';
+
+      Object.entries(base.sensi).forEach(([key, val]) => {
+        const finalVal = clampSensi(val + (offset[key] || 0));
+        const pct = Math.round((finalVal / 200) * 100);
+        const row = document.createElement('div');
+        row.innerHTML = `
+          <div class="flex items-center justify-between text-xs sm:text-sm mb-1.5">
+            <span class="text-slate-200 font-medium">${key}</span>
+            <span class="font-gaming text-lg font-bold text-cyan-400">${finalVal}</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full transition-all duration-300" style="width: ${pct}%;"></div>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function copyText(text, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      } catch {
+        showToast('Could not copy automatically');
+      }
+    }
+
+    function copySettings() {
+      const base = ramBase[selectedRam];
+      const offset = styleOffsets[selectedStyle];
+      const lines = [
+        `FF Lag Fix & Pro Toolkit (${selectedRam} · ${offset.label})`,
+        `Graphics: ${base.gfx} | High FPS: ${base.fps} | Shadow: ${base.shadow}`,
+        `----------------------------------`,
+        ...Object.entries(base.sensi).map(([k, v]) => `${k}: ${clampSensi(v + (offset[k] || 0))}`)
+      ];
+      copyText(lines.join('\n'), 'All settings copied!');
+    }
+
+    // ==================== CHECKLIST & HUD ====================
+    function getSavedChecks() {
+      try {
+        return JSON.parse(localStorage.getItem('ff_toolkit_checks') || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function renderChecklist() {
+      const saved = getSavedChecks();
+      const container = document.getElementById('checklist-items');
+      container.innerHTML = '';
+
+      checklistItems.forEach(item => {
+        const checked = !!saved[item.id];
+        const label = document.createElement('label');
+        label.className = 'custom-check flex items-start gap-3 p-3.5 rounded-2xl bg-cardBg border border-cardBorder hover:border-cyan-500/40 cursor-pointer transition select-none';
+        label.innerHTML = `
+          <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('${item.id}', this.checked)" class="hidden" />
+          <div class="w-5 h-5 rounded-md border-2 border-slate-600 flex items-center justify-center shrink-0 mt-0.5 transition">
+            <i class="fa-solid fa-check text-[11px]"></i>
+          </div>
+          <div class="check-label">
+            <h4 class="text-sm font-bold text-white leading-snug">${item.title}</h4>
+            <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">${item.desc}</p>
+          </div>
+        `;
+        container.appendChild(label);
+      });
+      updateProgress();
+    }
+
+    function toggleCheck(id, val) {
+      const saved = getSavedChecks();
+      saved[id] = val;
+      localStorage.setItem('ff_toolkit_checks', JSON.stringify(saved));
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const saved = getSavedChecks();
+      const total = checklistItems.length;
+      const done = checklistItems.filter(i => saved[i.id]).length;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById('ready-pct').textContent = `${pct}%`;
+      document.getElementById('ready-bar').style.width = `${pct}%`;
+      document.getElementById('ready-status').textContent = pct === 100
+        ? '100% Ready! Launch your match smoothly.'
+        : `${done} of ${total} checks completed`;
+    }
+
+    function resetChecklist() {
+      localStorage.removeItem('ff_toolkit_checks');
+      renderChecklist();
+      showToast('Checklist reset');
+    }
+
+    function selectHud(hudKey) {
+      selectedHud = hudKey;
+      const data = hudLayouts[hudKey];
+
+      document.querySelectorAll('.hud-btn').forEach(btn => {
+        btn.className = btn.dataset.hud === hudKey
+          ? 'hud-btn py-2.5 rounded-xl text-xs font-bold border border-cyan-400 bg-cyan-500/20 text-cyan-300 glow-cyan transition active:scale-95'
+          : 'hud-btn py-2.5 rounded-xl text-xs font-bold border border-cardBorder bg-slate-950 text-slate-300 hover:border-slate-600 transition active:scale-95';
+      });
+
+      document.getElementById('hud-details').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h4 class="font-gaming text-lg font-bold text-white">${data.title}</h4>
+          <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 font-semibold">${data.bestFor}</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 text-center">
+          <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+            <p class="text-[10px] text-slate-400 uppercase">Fire Button Size</p>
+            <p class="font-gaming text-lg font-bold text-cyan-400">${data.fireSize}</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+            <p class="text-[10px] text-slate-400 uppercase">Recommended Opacity</p>
+            <p class="font-gaming text-lg font-bold text-emerald-400">${data.opacity}</p>
+          </div>
+        </div>
+        <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4 leading-relaxed">
+          ${data.tips.map(t => `<li>${t}</li>`).join('')}
+        </ul>
+      `;
+    }
+
+    // ==================== PING TESTER ====================
+    async function runPingCheck() {
+      const btn = document.getElementById('ping-btn');
+      const msEl = document.getElementById('ping-ms');
+      const badgeEl = document.getElementById('ping-badge');
+      const labelEl = document.getElementById('ping-label');
+      const noteEl = document.getElementById('ping-fallback-note');
+
+      btn.disabled = true;
+      noteEl.classList.add('hidden');
+      msEl.textContent = '...';
+      msEl.className = 'font-gaming text-5xl font-bold text-cyan-400';
+      badgeEl.textContent = 'Testing...';
+      badgeEl.className = 'inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300';
+      labelEl.textContent = 'Measuring round-trip fetch timing...';
+
+      let resultPing;
+      let usedFallback = false;
+      const start = performance.now();
+
+      try {
+        await fetch(window.location.href, { method: 'HEAD', cache: 'no-store' });
+        const elapsed = Math.round(performance.now() - start);
+        resultPing = Math.max(18, Math.min(240, elapsed));
+      } catch {
+        usedFallback = true;
+        resultPing = 38 + Math.floor(Math.random() * 48);
+      }
+
+      setTimeout(() => {
+        msEl.textContent = `${resultPing} ms`;
+        if (resultPing <= 55) {
+          msEl.className = 'font-gaming text-5xl font-bold text-emerald-400';
+          badgeEl.textContent = 'Excellent';
+          badgeEl.className = 'inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300';
+          labelEl.textContent = 'Smooth latency — ready for ranked & 1v1 matches.';
+        } else if (resultPing <= 105) {
+          msEl.className = 'font-gaming text-5xl font-bold text-cyan-400';
+          badgeEl.textContent = 'Good';
+          badgeEl.className = 'inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300';
+          labelEl.textContent = 'Stable enough for play. Pause background downloads.';
+        } else {
+          msEl.className = 'font-gaming text-5xl font-bold text-rose-400';
+          badgeEl.textContent = 'Lag Risk';
+          badgeEl.className = 'inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300';
+          labelEl.textContent = 'High latency detected. Toggle Airplane Mode or switch to Wi-Fi.';
+        }
+
+        if (usedFallback) {
+          noteEl.textContent = 'Note: Live fetch blocked by offline/CORS sandbox — showing simulated estimate.';
+          noteEl.classList.remove('hidden');
+        }
+        btn.disabled = false;
+      }, 450);
+    }
+
+    // ==================== WARM-UP TIMER ====================
+    let timerTotal = 180;
+    let timerRemaining = 180;
+    let timerInterval = null;
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function playBeep() {
+      if (!document.getElementById('timer-beep').checked) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = 880;
+        gain.gain.value = 0.12;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, 350);
+      } catch {
+        // Audio context unavailable
+      }
+    }
+
+    function setTimer(seconds) {
+      pauseTimer();
+      timerTotal = seconds;
+      timerRemaining = seconds;
+      document.getElementById('timer-display').textContent = formatTime(timerRemaining);
+      document.getElementById('timer-status').textContent = 'Preset loaded — ready to start';
+    }
+
+    function startTimer() {
+      if (timerInterval) return;
+      if (timerRemaining <= 0) timerRemaining = timerTotal;
+      document.getElementById('timer-status').textContent = 'Timer running...';
+
+      timerInterval = setInterval(() => {
+        timerRemaining--;
+        document.getElementById('timer-display').textContent = formatTime(timerRemaining);
+        if (timerRemaining <= 0) {
+          pauseTimer();
+          document.getElementById('timer-status').textContent = 'Time up! Ready for your match.';
+          playBeep();
+          showToast('Timer finished!');
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        if (timerRemaining > 0) {
+          document.getElementById('timer-status').textContent = 'Paused';
+        }
+      }
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      timerRemaining = timerTotal;
+      document.getElementById('timer-display').textContent = formatTime(timerRemaining);
+      document.getElementById('timer-status').textContent = 'Ready to start';
+    }
+
+    // ==================== STYLISH NAME GENERATOR ====================
+    const nameTemplates = [
+      n => `『${n}』`,
+      n => `么 ${n} 么`,
+      n => `×͜× ${n}`,
+      n => `★彡 ${n} 彡★`,
+      n => `꧁${n}꧂`,
+      n => `⚡ ${n} ⚡`,
+      n => `╰‿╯ ${n} ᯤ`,
+      n => `乡 ${n} 乡`,
+      n => `〖PRO〗${n}`,
+      n => `亗 ${n} 亗`
+    ];
+
+    function generateNames() {
+      const raw = (document.getElementById('name-input').value || '').trim();
+      const base = raw ? raw.toUpperCase() : 'PLAYER';
+      const list = document.getElementById('names-list');
+      list.innerHTML = '';
+
+      nameTemplates.forEach(fn => {
+        const styled = fn(base);
+        const card = document.createElement('div');
+        card.className = 'flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-cyan-500/40 transition';
+        card.innerHTML = `
+          <span class="text-sm font-semibold text-white truncate">${styled}</span>
+          <button onclick="copyText('${styled.replace(/'/g, "\\'")}', 'Name copied!')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-[11px] font-bold text-slate-200 transition shrink-0">
+            Copy
+          </button>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    // ==================== TOAST HELPER ====================
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      setTimeout(() => toast.classList.add('opacity-0', 'pointer-events-none'), 2000);
+    }
+
+    // ==================== INITIALIZE ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      switchTab('sensi');
+      renderSensi();
+      renderChecklist();
+      selectHud(selectedHud);
+      generateNames();
+    });
+  </script>
+</body>
+</html>
+```
