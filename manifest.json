@@ -1,0 +1,9 @@
+{
+  "name": "FF Lag Fix & Pro Toolkit",
+  "short_name": "FF Toolkit",
+  "start_url": "/ff-toolkit/",
+  "scope": "/ff-toolkit/",
+  "display": "standalone",
+  "background_color": "#101010",
+  "theme_color": "#101010"
+}
